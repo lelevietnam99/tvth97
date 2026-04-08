@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Hành Cấu Trúc Đoạn Văn - Tình Yêu Mẹ Thiên Nhiên</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #00695c; /* Màu xanh lá mạ / ngọc bích thẫm */
+            --secondary-color: #4db6ac;
+            --accent-color: #e65100; /* Màu cam đất ấm áp */
+            --bg-color: #e0f2f1; /* Nền xanh mint nhạt */
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 18px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2.1em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.15em;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .intro-box {
+            background-color: #fff3e0;
+            border-left: 6px solid var(--accent-color);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 1em;
+            text-align: justify;
+        }
+
+        .intro-box strong {
+            color: #d84315;
+        }
+
+        /* Khung bài tập */
+        .exercise-box {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .ex-title {
+            font-family: 'Lora', serif;
+            color: var(--primary-color);
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #b2dfdb;
+            padding-bottom: 10px;
+        }
+
+        .paragraph-content {
+            font-style: italic;
+            color: #37474f;
+            background-color: #f1f8e9;
+            padding: 18px 20px;
+            border-radius: 5px;
+            border-left: 4px solid #8bc34a;
+            margin-bottom: 20px;
+            text-align: justify;
+            line-height: 1.7;
+        }
+
+        .question {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        /* Nút ẩn/hiện đáp án */
+        .solution-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .solution-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .solution-btn:after {
+            content: '\25BC'; /* Mũi tên xuống */
+            font-size: 0.9em;
+        }
+
+        .solution-btn.active:after {
+            content: '\25B2'; /* Mũi tên lên */
+        }
+
+        /* Khung đáp án */
+        .solution-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #e0f2f1;
+            border-radius: 0 0 5px 5px;
+            margin-top: 2px;
+        }
+
+        .solution-content {
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .solution-content p {
+            margin-top: 0;
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+
+        .solution-content ul {
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+
+        .solution-content li {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        .highlight-topic {
+            background-color: #ffcc80;
+            font-weight: bold;
+            padding: 0 5px;
+            border-radius: 3px;
+            color: #bf360c;
+        }
+        
+        .keyword {
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.95em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Rèn luyện về Đoạn và Văn bản</h1>
+    <div class="subtitle">🌿 Chủ đề: Tình yêu thương Mẹ Thiên Nhiên</div>
+
+    <div class="intro-box">
+        <p>📝 <strong>Hướng dẫn học tập:</strong> Bạn hãy đọc kỹ từng đoạn văn dưới đây, phân tích xem người viết đã sắp xếp các ý tưởng như thế nào để truyền tải tình yêu thương đối với Đất Mẹ. Từ đó, hãy tự gọi tên cấu trúc đoạn văn (Diễn dịch, Quy nạp, Tổng-phân-hợp, Song hành, Móc xích) trước khi nhấp vào nút xem lời giải chi tiết nhé!</p>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 1: Phân tích cấu trúc đoạn văn</div>
+        <div class="paragraph-content">
+            "Tình yêu thương mẹ thiên nhiên không chỉ là những lời ca ngợi sáo rỗng mà phải được chứng minh bằng những hành động bảo vệ thiết thực. Trước hết, mỗi người cần ý thức giảm thiểu rác thải nhựa, ưu tiên sử dụng các vật liệu thân thiện, có thể tái chế trong sinh hoạt hàng ngày. Tiếp đến, việc tích cực tham gia trồng cây gây rừng, dọn dẹp vệ sinh đường phố sẽ giúp tái tạo lại không gian xanh đã bị tàn phá. Hơn thế nữa, chúng ta phải kiên quyết lên án, bài trừ các hành vi khai thác tài nguyên cạn kiệt hay săn bắt động vật hoang dã trái phép để giữ lại nhịp đập sinh tồn cho Đất Mẹ."
+        </div>
+        <div class="question">❓ Yêu cầu: Xác định cấu trúc của đoạn văn trên và chỉ ra vị trí của câu chủ đề.</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đoạn văn được viết theo cấu trúc <strong>Diễn dịch</strong>.</p>
+                <p><span class="keyword">2. Phân tích:</span></p>
+                <ul>
+                    <li><strong>Câu chủ đề</strong> nằm ở ngay đầu đoạn: <span class="highlight-topic">"Tình yêu thương mẹ thiên nhiên không chỉ là những lời ca ngợi sáo rỗng mà phải được chứng minh bằng những hành động bảo vệ thiết thực."</span> Câu này mang ý nghĩa khái quát, nêu bật quan điểm của người viết.</li>
+                    <li>Các câu phía sau đóng vai trò là <strong>câu triển khai</strong>, đi vào giải thích, làm rõ các "hành động thiết thực" đó là gì: giảm rác nhựa, trồng cây gây rừng, lên án nạn săn bắt động vật hoang dã.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 2: Phân tích cấu trúc đoạn văn</div>
+        <div class="paragraph-content">
+            "Dưới sự tàn phá của con người, những cánh rừng nguyên sinh ngàn năm tuổi đang ngày một lùi dần, nhường chỗ cho những đồi trọc khô cằn sỏi đá. Khắp các đại dương bao la, rác thải nhựa và sự cố tràn dầu đang bức tử hàng triệu sinh vật biển vô tội mỗi năm. Ngay cả bầu không khí trong lành xưa kia nay cũng bị bóp nghẹt bởi khói bụi và khí thải công nghiệp dày đặc. Đứng trước những vết thương rỉ máu ấy, nhân loại cần phải thức tỉnh, học cách yêu thương và chữa lành cho mẹ thiên nhiên trước khi quá muộn."
+        </div>
+        <div class="question">❓ Yêu cầu: Đoạn văn trên được viết theo cấu trúc nào? Dựa vào đâu để bạn khẳng định như vậy?</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đoạn văn được viết theo cấu trúc <strong>Quy nạp</strong>.</p>
+                <p><span class="keyword">2. Phân tích:</span></p>
+                <ul>
+                    <li>Đoạn văn bắt đầu bằng việc liệt kê các <strong>hiện tượng, sự việc cụ thể</strong>: Rừng bị chặt phá thành đồi trọc, đại dương ngập rác và dầu tràn, không khí bị ô nhiễm khói bụi.</li>
+                    <li>Từ những đau đớn cụ thể đó của thiên nhiên, tác giả mới quy tụ lại để rút ra kết luận chung, lời kêu gọi khái quát ở cuối đoạn. <strong>Câu chủ đề nằm ở cuối cùng:</strong> <span class="highlight-topic">"Đứng trước những vết thương rỉ máu ấy, nhân loại cần phải thức tỉnh, học cách yêu thương và chữa lành cho mẹ thiên nhiên trước khi quá muộn."</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 3: Phân tích cấu trúc đoạn văn</div>
+        <div class="paragraph-content">
+            "Bảo vệ và trân quý thiên nhiên cũng chính là cách con người đang tự bảo vệ và vun đắp cho tương lai của giống nòi. Thật vậy, khi chúng ta giữ gìn một dòng sông sạch, ta sẽ có được nguồn nước trong lành để sinh hoạt và nuôi dưỡng mùa màng ấm no. Khi chúng ta chung tay trồng thêm những cánh rừng xanh thẳm, ta đang tự tạo ra một tấm khiên vững chắc che chở bản thân khỏi bão giông, lũ quét. Ngược lại, nếu tàn nhẫn quay lưng với tự nhiên, con người chắc chắn sẽ phải hứng chịu những cơn cuồng nộ đáng sợ của biến đổi khí hậu. Rõ ràng, tình yêu dành cho Đất Mẹ không bao giờ là thiệt thòi, bởi sự bình yên của thiên nhiên chính là khởi nguồn cho hạnh phúc trường tồn của nhân loại."
+        </div>
+        <div class="question">❓ Yêu cầu: Hãy xác định cấu trúc đoạn văn và chỉ ra rõ 3 phần: Tổng, Phân, Hợp.</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đoạn văn được viết theo cấu trúc <strong>Tổng - Phân - Hợp</strong>.</p>
+                <p><span class="keyword">2. Phân tích các phần:</span></p>
+                <ul>
+                    <li><strong>Câu Mở đoạn (TỔNG):</strong> <span class="highlight-topic">"Bảo vệ và trân quý thiên nhiên cũng chính là cách con người đang tự bảo vệ và vun đắp cho tương lai của giống nòi."</span> -> Nêu luận điểm khái quát.</li>
+                    <li><strong>Các câu Thân đoạn (PHÂN):</strong> Dùng lập luận tương phản để phân tích rõ luận điểm: Bảo vệ sông -> có nước sạch; Giữ rừng -> chắn bão lũ; Phá hoại thiên nhiên -> chịu hậu quả biến đổi khí hậu.</li>
+                    <li><strong>Câu Kết đoạn (HỢP):</strong> <span class="highlight-topic">"Rõ ràng, tình yêu dành cho Đất Mẹ không bao giờ là thiệt thòi, bởi sự bình yên của thiên nhiên chính là khởi nguồn cho hạnh phúc trường tồn của nhân loại."</span> -> Chốt lại vấn đề, nâng tầm nhận thức về mối quan hệ giữa thiên nhiên và hạnh phúc con người.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 4: Nhận diện đoạn văn Song hành</div>
+        <div class="paragraph-content">
+            "Có những người thể hiện tình yêu thiên nhiên qua việc cần mẫn thu gom từng vỏ chai nhựa dọc theo bãi biển vào mỗi sớm mai. Vài nhóm bạn trẻ lại chọn cách lan tỏa thông điệp sống xanh bằng những chiến dịch đổi giấy lấy cây đầy sáng tạo trên mạng xã hội. Ở những vùng núi cao xa xôi, các bác kiểm lâm đang ngày đêm bám rừng, tuần tra bất chấp hiểm nguy để giữ gìn bình yên cho từng ngọn cây, muông thú. Trong khi đó, nhiều nhà khoa học lại âm thầm trong phòng thí nghiệm, miệt mài nghiên cứu các nguồn năng lượng sạch để giải cứu bầu khí quyển."
+        </div>
+        <div class="question">❓ Yêu cầu: Đoạn văn trên có câu chủ đề không? Mối quan hệ giữa các câu trong đoạn là gì?</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Trả lời:</span> Đoạn văn trên <strong>không có câu chủ đề</strong>. Đây là cấu trúc <strong>Song hành</strong>.</p>
+                <p><span class="keyword">2. Phân tích:</span></p>
+                <ul>
+                    <li>Không có một câu nào mang ý nghĩa khái quát, trùm lên toàn bộ các câu còn lại.</li>
+                    <li>Mối quan hệ giữa các câu là <strong>bình đẳng, ngang hàng với nhau</strong>. Mỗi câu khắc họa một đối tượng với một hành động riêng biệt (Người nhặt rác biển - Giới trẻ đổi cây - Bác kiểm lâm giữ rừng - Nhà khoa học nghiên cứu năng lượng sạch). </li>
+                    <li>Tất cả các câu đều cùng hướng về một chủ đề ẩn (ngầm hiểu): <em>Có vô vàn cách thức khác nhau để con người thể hiện tình yêu và trách nhiệm với mẹ thiên nhiên</em>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 5: Nhận diện phép liên kết và đoạn văn Móc xích</div>
+        <div class="paragraph-content">
+            "Để nuôi dưỡng tình yêu thương Trái Đất, mỗi chúng ta cần bắt đầu từ <u>lòng biết ơn sâu sắc</u> đối với vạn vật. <u>Lòng biết ơn ấy</u> sẽ nhen nhóm lên ý thức nâng niu, bảo vệ từng <u>mầm xanh nhỏ bé</u>. Từng <u>mầm xanh nhỏ bé</u> được chăm chút hôm nay sẽ vươn mình thành những <u>bóng cây cổ thụ</u> rợp mát ngày mai. Những <u>bóng cây cổ thụ</u> ấy sẽ lại thay chúng ta tiếp tục chở che, bao dung và thanh lọc nhịp thở cho bao thế hệ con người tiếp nối."
+        </div>
+        <div class="question">❓ Yêu cầu: Phân tích kỹ thuật liên kết câu tạo nên cấu trúc Móc xích trong đoạn văn này.</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đoạn văn sử dụng cấu trúc <strong>Móc xích</strong>.</p>
+                <p><span class="keyword">2. Phân tích kỹ thuật liên kết:</span> Đặc trưng của đoạn móc xích là từ ngữ (hoặc ý) ở cuối câu trước sẽ được lặp lại làm điểm bắt đầu, làm đề tài phát triển cho câu ngay sau nó, tạo thành một chuỗi xích không thể tách rời:</p>
+                <ul>
+                    <li>Câu 1 kết thúc bằng từ khóa <em>"...từ <strong>lòng biết ơn</strong> sâu sắc..."</em> ➔ Câu 2 nối vòng xích bắt đầu bằng <em>"<strong>Lòng biết ơn ấy</strong> sẽ nhen nhóm..."</em></li>
+                    <li>Câu 2 kết thúc bằng từ khóa <em>"...bảo vệ từng <strong>mầm xanh nhỏ bé</strong>."</em> ➔ Câu 3 nối vòng xích bằng <em>"Từng <strong>mầm xanh nhỏ bé</strong> được chăm chút..."</em></li>
+                    <li>Câu 3 kết thúc bằng từ khóa <em>"...những <strong>bóng cây cổ thụ</strong>..."</em> ➔ Câu 4 nối vòng xích bằng <em>"Những <strong>bóng cây cổ thụ</strong> ấy sẽ lại..."</em></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box" style="border-top-color: #e65100;">
+        <div class="ex-title" style="color: #e65100; border-bottom-color: #ffe0b2;">Bài tập Vận dụng, Thực hành (Tự luận)</div>
+        <div class="question" style="color: #333;">
+            📝 <strong>Đề bài:</strong> Dựa vào phần "Vận dụng, thực hành" của Cô giáo, bạn hãy viết một đoạn văn nghị luận (khoảng 5-7 câu) theo cấu trúc <strong>Tổng - Phân - Hợp</strong> về chủ đề: <em>Sức mạnh chữa lành tâm hồn của Mẹ thiên nhiên</em>.
+        </div>
+        <p style="font-size: 0.95em; color: #666; font-style: italic;">(Hãy tự viết ra giấy nháp trước để rèn luyện kỹ năng, sau đó mới tham khảo đoạn văn mẫu nhé!)</p>
+        
+        <button class="solution-btn" style="background-color: #ef6c00;">Xem đoạn văn mẫu gợi ý</button>
+        <div class="solution-panel">
+            <div class="solution-content" style="border-left-color: #ef6c00; background-color: #fff3e0;">
+                <p><strong>[Câu Tổng]:</strong> Mẹ thiên nhiên không chỉ cung cấp nguồn sống vật chất mà còn là một vị danh y vĩ đại có khả năng xoa dịu và chữa lành những tổn thương trong tâm hồn con người. <strong>[Câu Phân 1]:</strong> Giữa những bộn bề, áp lực của nhịp sống hiện đại, chỉ cần được đắm mình trong không gian tĩnh lặng của một khu rừng hay dạo bước chân trần trên bãi biển, ta như trút bỏ được mọi gánh nặng lo âu. <strong>[Câu Phân 2]:</strong> Bản hòa tấu của tiếng chim hót, tiếng suối róc rách hay âm thanh rì rào của sóng biển chính là liệu pháp tinh thần tuyệt diệu giúp xua tan đi sự căng thẳng, mệt mỏi. <strong>[Câu Phân 3]:</strong> Hơn thế nữa, vẻ đẹp hùng vĩ của núi non hay sự mỏng manh của một giọt sương mai còn dạy cho ta bài học về sự tĩnh tại, biết buông bỏ những muộn phiền để trân trọng phút giây hiện tại. <strong>[Câu Hợp]:</strong> Tóm lại, quay về trọn vẹn trong vòng tay ôm ấp của thiên nhiên chính là phương thuốc hữu hiệu nhất để con người tìm lại sự bình yên và cân bằng nơi đáy tâm hồn.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var acc = document.getElementsByClassName("solution-btn");
+        var i;
+
+        for (i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                } 
+            });
+        }
+    </script>
+</body>
+</html>
